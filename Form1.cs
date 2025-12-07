@@ -26,7 +26,7 @@ namespace QLSinhVien
         {
             try
             {
-                // Validate dữ liệu
+                
                 if (string.IsNullOrWhiteSpace(txt_Mssv.Text) ||
                     string.IsNullOrWhiteSpace(txt_Hoten.Text) ||
                     string.IsNullOrWhiteSpace(txt_Dtb.Text))
@@ -41,34 +41,34 @@ namespace QLSinhVien
                     return;
                 }
 
-                // Lấy MSSV từ ô nhập
+                
                 string studentID = txt_Mssv.Text;
 
-                // Sử dụng hàm GetSelectedRow được gợi ý để tìm kiếm
+               
                 int selectedRow = GetSelectedRow(studentID);
 
-                if (selectedRow == -1) // Chưa có -> THÊM MỚI
+                if (selectedRow == -1) 
                 {
-                    // Tạo một dòng mới và lấy chỉ số của nó
+               
                     selectedRow = dgv_Student.Rows.Add();
 
-                    // Gọi hàm InsertUpdate để điền dữ liệu vào dòng vừa tạo
+               
                     InsertUpdate(selectedRow);
 
                     MessageBox.Show("Thêm mới dữ liệu thành công!");
                 }
-                else // Đã có -> CẬP NHẬT
+                else 
                 {
-                    // Gọi hàm InsertUpdate để sửa dữ liệu tại dòng tìm thấy
+                
                     InsertUpdate(selectedRow);
 
                     MessageBox.Show("Cập nhật dữ liệu thành công!");
                 }
 
-                // Tính lại tổng số lượng
+               
                 UpdateStudentCounts();
 
-                // Reset focus
+            
                 txt_Mssv.Focus();
             }
             catch (Exception ex)
@@ -83,7 +83,7 @@ namespace QLSinhVien
             {
                 string studentID = txt_Mssv.Text;
 
-                // Tìm dòng cần xóa
+            
                 int selectedRow = GetSelectedRow(studentID);
 
                 if (selectedRow == -1)
@@ -117,10 +117,10 @@ namespace QLSinhVien
         {
             try
             {
-                // Kiểm tra dòng hợp lệ (không click vào header và dòng phải có dữ liệu)
+            
                 if (e.RowIndex != -1 && dgv_Student.Rows[e.RowIndex].Cells[0].Value != null)
                 {
-                    // Lấy dòng đang chọn
+              
                     int selectedRow = e.RowIndex;
 
                     txt_Mssv.Text = dgv_Student.Rows[selectedRow].Cells[0].Value.ToString();
@@ -144,14 +144,13 @@ namespace QLSinhVien
         {
             try
             {
-                // Chọn mặc định khoa ban đầu (QTKD - dòng 0)
-                // (Dữ liệu đã nhập sẵn trong Properties -> Items)
+         
                 cb_Nganh.SelectedIndex = 0;
 
-                // Mặc định chọn Nữ
+           
                 rb_Nu.Checked = true;
 
-                // Khởi tạo Textbox thống kê
+             
                 txt_tongNam.Text = "0";
                 txt_tongNu.Text = "0";
             }
@@ -169,12 +168,12 @@ namespace QLSinhVien
 
         }
 
-        // Hàm tìm vị trí dòng (Trả về index dòng tìm thấy, -1 nếu không thấy)
+ 
         private int GetSelectedRow(string studentID)
         {
             for (int i = 0; i < dgv_Student.Rows.Count; i++)
             {
-                // Kiểm tra ô đầu tiên có giá trị không trước khi so sánh
+   
                 if (dgv_Student.Rows[i].Cells[0].Value != null)
                 {
                     if (dgv_Student.Rows[i].Cells[0].Value.ToString() == studentID)
@@ -186,17 +185,17 @@ namespace QLSinhVien
             return -1;
         }
 
-        // Hàm Thêm/Cập nhật dữ liệu vào dòng cụ thể
+      
         private void InsertUpdate(int selectedRow)
         {
             dgv_Student.Rows[selectedRow].Cells[0].Value = txt_Mssv.Text;
             dgv_Student.Rows[selectedRow].Cells[1].Value = txt_Hoten.Text;
-            dgv_Student.Rows[selectedRow].Cells[2].Value = rb_Nu.Checked ? "Nữ" : "Nam"; // Sử dụng toán tử 3 ngôi
+            dgv_Student.Rows[selectedRow].Cells[2].Value = rb_Nu.Checked ? "Nữ" : "Nam"; 
             dgv_Student.Rows[selectedRow].Cells[3].Value = float.Parse(txt_Dtb.Text).ToString();
             dgv_Student.Rows[selectedRow].Cells[4].Value = cb_Nganh.Text;
         }
 
-        // Hàm tính toán lại số lượng Nam/Nữ
+        
         private void UpdateStudentCounts()
         {
             int namCount = 0;
